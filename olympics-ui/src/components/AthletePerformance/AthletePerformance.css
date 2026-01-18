@@ -1,0 +1,498 @@
+.athlete-performance-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.filters-section {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-group label {
+  font-weight: bold;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.filter-group select {
+  padding: 1rem;
+  border: 2px solid #e1e8ed;
+  border-radius: 10px;
+  font-size: 1rem;
+  min-width: 200px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.filter-group select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.refresh-btn {
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: white;
+  border: none;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #218838, #1e7e34);
+  transform: translateY(-2px);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 3rem;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-state {
+  text-align: center;
+  padding: 2rem;
+  background: #ffe6e6;
+  border-radius: 10px;
+  color: #d63031;
+}
+
+.retry-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+.retry-btn:hover {
+  background: #0056b3;
+}
+
+.results-section {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.coming-soon {
+  text-align: center;
+  padding: 3rem;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border-radius: 10px;
+}
+
+.coming-soon p {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+  color: #1a237e;
+}
+
+.placeholder-data {
+  margin-top: 2rem;
+}
+
+.athlete-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.athlete-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  border-left: 4px solid #007bff;
+}
+
+.athlete-card h4 {
+  margin-bottom: 1rem;
+  color: #2c3e50;
+  font-size: 1.3rem;
+}
+
+.athlete-card p {
+  margin: 0.5rem 0;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .filters-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filter-group select {
+    min-width: auto;
+  }
+  
+  .athlete-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* New Styles for Real Data */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.results-stats {
+  display: flex;
+  gap: 1rem;
+}
+
+.stat-badge {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.athlete-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sport-badge {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.athlete-details {
+  line-height: 1.6;
+}
+
+.medals-section {
+  margin: 1rem 0;
+}
+
+.medal-counts {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.medal {
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.medal.gold {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #000;
+}
+
+.medal.silver {
+  background: linear-gradient(135deg, #C0C0C0, #A9A9A9);
+  color: #000;
+}
+
+.medal.bronze {
+  background: linear-gradient(135deg, #CD7F32, #8B4513);
+  color: #fff;
+}
+
+.no-medals {
+  color: #666;
+  font-style: italic;
+}
+
+.participation-history {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.participation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.participation-item:last-child {
+  border-bottom: none;
+}
+
+.medal-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.medal-badge.gold {
+  background: #FFD700;
+  color: #000000;
+}
+
+.medal-badge.silver {
+  background: #C0C0C0;
+  color: #000;
+}
+
+.medal-badge.bronze {
+  background: #CD7F32;
+  color: #fff;
+}
+
+.achievements {
+  margin: 1rem 0;
+}
+
+.achievements ul {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.achievements li {
+  margin: 0.3rem 0;
+  color: #555;
+}
+
+.no-data-section {
+  text-align: center;
+  padding: 3rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .results-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .results-stats {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .athlete-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .participation-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* Hockey specific styles */
+.hockey-card {
+  border-left: 4px solid #4CAF50 !important;
+  background: linear-gradient(135deg, #f8fff8, #e8f5e8) !important;
+}
+
+.hockey-badge {
+  background: linear-gradient(135deg, #4CAF50, #45a049) !important;
+}
+
+.hockey-card .athlete-header h4 {
+  color: #2e7d32;
+}
+
+/* Sport specific emoji styles */
+.athlete-card .athlete-header h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Enhanced participation styles */
+.participation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e9ecef;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.participation-item:last-child {
+  border-bottom: none;
+}
+
+.participation-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.result-info {
+  color: #666;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Enhanced medal badges */
+.medal-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 70px;
+  text-align: center;
+}
+
+.medal-badge.gold {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #000;
+  border: 1px solid #FFA500;
+}
+
+.medal-badge.silver {
+  background: linear-gradient(135deg, #C0C0C0, #A9A9A9);
+  color: #000;
+  border: 1px solid #A9A9A9;
+}
+
+.medal-badge.bronze {
+  background: linear-gradient(135deg, #CD7F32, #8B4513);
+  color: #fff;
+  border: 1px solid #8B4513;
+}
+
+/* Enhanced medal counts */
+.medal-counts {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.medal {
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 2px solid transparent;
+}
+
+.medal.gold {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #000;
+  border-color: #FFA500;
+}
+
+.medal.silver {
+  background: linear-gradient(135deg, #C0C0C0, #A9A9A9);
+  color: #000;
+  border-color: #A9A9A9;
+}
+
+.medal.bronze {
+  background: linear-gradient(135deg, #CD7F32, #8B4513);
+  color: #fff;
+  border-color: #8B4513;
+}
+
+.no-medals {
+  color: #666;
+  font-style: italic;
+  padding: 0.4rem 0;
+}
+
+/* Enhanced achievements */
+.achievements {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 3px solid #007bff;
+}
+
+.achievements ul {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.achievements li {
+  margin: 0.3rem 0;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .participation-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .participation-info {
+    min-width: auto;
+  }
+  
+  .medal-counts {
+    justify-content: center;
+  }
+  
+  .results-stats {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
